@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Multi-Agent System | Professional Intelligence Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <div class="container">
+        <!-- Top Navigation Bar -->
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span class="logo-text">AI MultiAgent</span>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span class="status-text">All Systems Online</span>
+                </div>
+                <button class="api-status-btn" id="api-status-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                        <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span id="api-status-text">Groq AI Active</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3>Active Agents</h3>
+                </div>
+                <div class="agent-list">
+                    <div class="agent-card" data-agent="coordinator">
+                        <div class="agent-icon coordinator-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                                <path d="M12 8V12L14 14" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="agent-info">
+                            <div class="agent-name">Coordinator</div>
+                            <div class="agent-role">Orchestration</div>
+                        </div>
+                        <div class="agent-status ready">Ready</div>
+                    </div>
+                    <div class="agent-card" data-agent="research">
+                        <div class="agent-icon research-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" />
+                                <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="agent-info">
+                            <div class="agent-name">Research</div>
+                            <div class="agent-role">Information Retrieval</div>
+                        </div>
+                        <div class="agent-status ready">Ready</div>
+                    </div>
+                    <div class="agent-card" data-agent="analysis">
+                        <div class="agent-icon analysis-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M3 13H9L12 3L15 21L18 13H21" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="agent-info">
+                            <div class="agent-name">Analysis</div>
+                            <div class="agent-role">Data Processing</div>
+                        </div>
+                        <div class="agent-status ready">Ready</div>
+                    </div>
+                    <div class="agent-card" data-agent="memory">
+                        <div class="agent-icon memory-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M6.5 2H20V22H6.5A2.5 2.5 0 0 1 4 19.5V4.5A2.5 2.5 0 0 1 6.5 2Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="agent-info">
+                            <div class="agent-name">Memory</div>
+                            <div class="agent-role">Knowledge Storage</div>
+                        </div>
+                        <div class="agent-status ready">Ready</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="quick-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Queries Processed</div>
+                            <div class="stat-value" id="query-count">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Avg Confidence</div>
+                            <div class="stat-value" id="avg-confidence">--</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Area -->
+            <div class="chat-area">
+                <div class="chat-header">
+                    <h2>Intelligent Query Interface</h2>
+                    <p class="chat-subtitle">Powered by multi-agent orchestration and Groq AI</p>
+                </div>
+
+                <div id="chat-messages" class="chat-messages">
+                    <div class="welcome-card">
+                        <div class="welcome-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <h3>Welcome to AI MultiAgent System</h3>
+                        <p>Ask anything and watch our specialized agents collaborate to provide
+                            intelligent,comprehensive answers.</p>
+                        <div class="example-queries">
+                            <div class="example-title">Try these queries:</div>
+                            <button class="example-btn" data-query="Explain quantum computing in simple terms">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                                    <path d="M9.09 9A3 3 0 0 1 15 12.5" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                                Explain quantum computing
+                            </button>
+                            <button class="example-btn" data-query="Compare machine learning and deep learning">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path
+                                        d="M9 5H7C5.89543 5 5 5.89543 5 7V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V7C19 5.89543 18.1046 5 17 5H15"
+                                        stroke="currentColor" stroke-width="2" />
+                                </svg>
+                                Compare ML vs Deep Learning
+                            </button>
+                            <button class="example-btn"
+                                data-query="What are the latest trends in artificial intelligence?">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Latest AI trends
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <form id="query-form">
+                        <div class="input-container">
+                            <input type="text" id="query-input" placeholder="Ask me anything..." autocomplete="off"
+                                required>
+                            <button type="submit" id="submit-btn" class="submit-btn">
+                                <svg class="send-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <span class="btn-text">Send</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Agent Trace Panel -->
+            <aside class="trace-panel">
+                <div class="trace-header" id="trace-header">
+                    <div class="trace-title">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 12L12 8M12 12L8 12M12 12L16 12M12 12L12 16" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        <h3>Agent Activity</h3>
+                    </div>
+                    <button class="toggle-btn" id="toggle-trace">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="trace-content" id="trace-content">
+                    <div class="trace-empty">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                            <path d="M12 8V12M12 16H12.01" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                        <p>No agent activity yet</p>
+                        <span>Submit a query to see agents in action</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Agents are processing...</p>
+            <span class="loading-subtext">Coordinating intelligent response</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
